@@ -1,64 +1,36 @@
 import React, { useState } from 'react';
 import { View, Button, StyleSheet } from 'react-native';
-import CounterApp from './CounterApp';
-import ColorChangerApp from './ColorChangerApp';
+import ChatScreen from './ChatScreen';
+import CommentSection from './CommentSection';
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState('menu');
-
-  if (currentScreen === 'counter') {
-    return (
-      <View style={{ flex: 1 }}>
-        <CounterApp />
-        <View style={styles.backButton}>
-          <Button title="Back to Menu" onPress={() => setCurrentScreen('menu')} />
-        </View>
-      </View>
-    );
-  }
-
-  if (currentScreen === 'colorChanger') {
-    return (
-      <View style={{ flex: 1 }}>
-        <ColorChangerApp />
-        <View style={styles.backButton}>
-          <Button title="Back to Menu" onPress={() => setCurrentScreen('menu')} />
-        </View>
-      </View>
-    );
-  }
+  const [activeScreen, setActiveScreen] = useState('chat');
 
   return (
-    <View style={styles.menu}>
-      <View style={styles.buttonRow}>
-        <View style={styles.buttonContainer}>
-          <Button title="Counter App" onPress={() => setCurrentScreen('counter')} />
-        </View>
-        <View style={styles.buttonContainer}>
-          <Button title="Color Changer" onPress={() => setCurrentScreen('colorChanger')} />
-        </View>
+    <View style={styles.container}>
+      {/* Navigation Bar */}
+      <View style={styles.navBar}>
+        <Button title="Chatbot" onPress={() => setActiveScreen('chat')} />
+        <Button title="Comments" onPress={() => setActiveScreen('comments')} />
+      </View>
+
+      {/* Display the Active Screen */}
+      <View style={{ flex: 1 }}>
+        {activeScreen === 'chat' ? <ChatScreen /> : <CommentSection />}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  menu: {
+  container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: '#fff',
   },
-  buttonRow: {
+  navBar: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    width: '80%',
-  },
-  buttonContainer: {
-    flex: 1,
-    marginHorizontal: 5,
-  },
-  backButton: {
-    padding: 10,
     backgroundColor: '#ddd',
+    padding: 10,
   },
 });
